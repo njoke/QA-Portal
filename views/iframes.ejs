@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframes - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="iframes-title">Iframe Testing</h1>
+        <p>Test iframe interactions, nested iframes, and cross-frame operations</p>
+
+        <div class="iframe-section">
+            <h2>Simple Iframe</h2>
+            <p>A basic iframe with interactive content</p>
+            <iframe 
+                id="simpleIframe" 
+                name="simpleIframe"
+                data-testid="simple-iframe" 
+                src="/iframe-content" 
+                width="100%" 
+                height="300"
+                frameborder="0"
+            ></iframe>
+        </div>
+
+        <div class="iframe-section">
+            <h2>Nested Iframes</h2>
+            <p>An iframe containing another iframe</p>
+            <iframe 
+                id="nestedIframe" 
+                name="nestedIframe"
+                data-testid="nested-iframe" 
+                src="/nested-iframe" 
+                width="100%" 
+                height="400"
+                frameborder="0"
+            ></iframe>
+        </div>
+
+        <div class="iframe-section">
+            <h2>Multiple Iframes</h2>
+            <div class="iframe-grid">
+                <div class="iframe-item">
+                    <h3>Iframe 1</h3>
+                    <iframe 
+                        id="iframe1" 
+                        name="iframe1"
+                        data-testid="iframe-1" 
+                        src="/iframe-content?id=1" 
+                        width="100%" 
+                        height="200"
+                        frameborder="0"
+                    ></iframe>
+                </div>
+                <div class="iframe-item">
+                    <h3>Iframe 2</h3>
+                    <iframe 
+                        id="iframe2" 
+                        name="iframe2"
+                        data-testid="iframe-2" 
+                        src="/iframe-content?id=2" 
+                        width="100%" 
+                        height="200"
+                        frameborder="0"
+                    ></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="iframe-section">
+            <h2>Dynamic Iframe</h2>
+            <p>Load content dynamically into an iframe</p>
+            <div class="form-inline">
+                <input 
+                    type="text" 
+                    id="iframeUrl" 
+                    data-testid="iframe-url-input" 
+                    placeholder="Enter URL or page"
+                    value="/iframe-content"
+                >
+                <button 
+                    id="loadIframeBtn" 
+                    class="btn btn-primary" 
+                    data-testid="load-iframe-btn"
+                >
+                    Load
+                </button>
+            </div>
+            <iframe 
+                id="dynamicIframe" 
+                name="dynamicIframe"
+                data-testid="dynamic-iframe" 
+                width="100%" 
+                height="300"
+                frameborder="0"
+            ></iframe>
+        </div>
+
+        <div class="iframe-section">
+            <h2>Iframe Communication</h2>
+            <p>Send messages to iframe content</p>
+            <button 
+                id="sendMessageBtn" 
+                class="btn btn-primary" 
+                data-testid="send-message-btn"
+            >
+                Send Message to Iframe
+            </button>
+            <div id="messageResponse" data-testid="message-response"></div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/iframes.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nested Iframe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 15px;
+            margin: 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .nested-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px dashed white;
+        }
+        button {
+            background: white;
+            color: #f5576c;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        input {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid white;
+            margin: 5px;
+        }
+        iframe {
+            border: 2px solid white;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nested-container">
+        <h3 data-testid="nested-heading">Parent Iframe Level 1</h3>
+        <p data-testid="nested-text">This is the first level iframe</p>
+        
+        <div>
+            <input 
+                type="text" 
+                id="level1Input" 
+                data-testid="level1-input" 
+                placeholder="Level 1 input"
+            >
+            <button id="level1Button" data-testid="level1-button">
+                Level 1 Button
+            </button>
+        </div>
+
+        <div id="level1Result" data-testid="level1-result" style="margin: 10px 0; min-height: 20px;"></div>
+
+        <h4>Nested Iframe (Level 2)</h4>
+        <iframe 
+            id="level2Iframe" 
+            name="level2Iframe"
+            data-testid="level2-iframe" 
+            src="/iframe-content?level=2" 
+            width="100%" 
+            height="250"
+        ></iframe>
+    </div>
+
+    <script>
+        document.getElementById('level1Button').addEventListener('click', function() {
+            const input = document.getElementById('level1Input').value;
+            document.getElementById('level1Result').innerHTML = 
+                `<strong>Level 1 clicked!</strong> Input: ${input || 'empty'}`;
+        });
+    </script>
+</body>
+</html>

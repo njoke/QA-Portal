@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="dragdrop-title">Drag and Drop Testing</h1>
+        <p>Test drag and drop interactions with various scenarios</p>
+
+        <div class="dragdrop-section">
+            <h2>Simple Drag and Drop</h2>
+            <p>Drag items from source to target</p>
+            <div class="drag-container">
+                <div class="drag-source" data-testid="drag-source">
+                    <div class="draggable" draggable="true" data-testid="draggable-1" data-id="1">
+                        Item 1
+                    </div>
+                    <div class="draggable" draggable="true" data-testid="draggable-2" data-id="2">
+                        Item 2
+                    </div>
+                    <div class="draggable" draggable="true" data-testid="draggable-3" data-id="3">
+                        Item 3
+                    </div>
+                </div>
+                <div class="drag-target" data-testid="drag-target">
+                    <p>Drop items here</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dragdrop-section">
+            <h2>Sortable List</h2>
+            <p>Drag to reorder items in the list</p>
+            <ul class="sortable-list" id="sortableList" data-testid="sortable-list">
+                <li class="sortable-item" draggable="true" data-testid="sortable-1">
+                    <span class="drag-handle">⋮⋮</span> First Item
+                </li>
+                <li class="sortable-item" draggable="true" data-testid="sortable-2">
+                    <span class="drag-handle">⋮⋮</span> Second Item
+                </li>
+                <li class="sortable-item" draggable="true" data-testid="sortable-3">
+                    <span class="drag-handle">⋮⋮</span> Third Item
+                </li>
+                <li class="sortable-item" draggable="true" data-testid="sortable-4">
+                    <span class="drag-handle">⋮⋮</span> Fourth Item
+                </li>
+                <li class="sortable-item" draggable="true" data-testid="sortable-5">
+                    <span class="drag-handle">⋮⋮</span> Fifth Item
+                </li>
+            </ul>
+        </div>
+
+        <div class="dragdrop-section">
+            <h2>Multiple Drop Zones</h2>
+            <p>Drag items to different categories</p>
+            <div class="multi-drop-container">
+                <div class="items-source" data-testid="items-source">
+                    <h3>Available Items</h3>
+                    <div class="draggable colored" draggable="true" data-testid="color-red" data-color="red" style="background-color: #ff6b6b;">
+                        Red Item
+                    </div>
+                    <div class="draggable colored" draggable="true" data-testid="color-blue" data-color="blue" style="background-color: #4ecdc4;">
+                        Blue Item
+                    </div>
+                    <div class="draggable colored" draggable="true" data-testid="color-green" data-color="green" style="background-color: #95e1d3;">
+                        Green Item
+                    </div>
+                    <div class="draggable colored" draggable="true" data-testid="color-yellow" data-color="yellow" style="background-color: #ffe66d;">
+                        Yellow Item
+                    </div>
+                </div>
+                <div class="drop-zones">
+                    <div class="drop-zone" data-testid="dropzone-a" data-zone="A">
+                        <h4>Zone A</h4>
+                        <p class="drop-hint">Drop here</p>
+                    </div>
+                    <div class="drop-zone" data-testid="dropzone-b" data-zone="B">
+                        <h4>Zone B</h4>
+                        <p class="drop-hint">Drop here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dragdrop-section">
+            <h2>Drag to Upload (Visual Only)</h2>
+            <p>Visual representation of drag-and-drop file upload</p>
+            <div class="upload-zone" id="uploadZone" data-testid="upload-zone">
+                <p class="upload-text" data-testid="upload-text">
+                    Drag and drop files here or click to browse
+                </p>
+                <input type="file" id="fileInput" data-testid="file-input" style="display: none;" multiple>
+            </div>
+            <div id="fileList" data-testid="file-list"></div>
+        </div>
+
+        <div class="dragdrop-section">
+            <h2>Drag Counter</h2>
+            <p>Track how many times items have been dragged</p>
+            <div class="drag-counter-container">
+                <div class="draggable-counter" draggable="true" data-testid="counter-item">
+                    Drag Me!
+                </div>
+                <div class="counter-display" data-testid="counter-display">
+                    Drag count: <span id="dragCount" data-testid="drag-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <button id="resetButton" class="btn btn-primary" data-testid="reset-button">
+            Reset All
+        </button>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/dragdrop.js"></script>
+</body>
+</html>

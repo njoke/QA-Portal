@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframe Content</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .iframe-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #f0f0f0;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 4px;
+            border: 1px solid white;
+        }
+        #messageDisplay {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="iframe-content">
+        <h2 data-testid="iframe-heading">Content Inside Iframe</h2>
+        <p data-testid="iframe-text">This content is loaded inside an iframe.</p>
+        
+        <div>
+            <input 
+                type="text" 
+                id="iframeInput" 
+                data-testid="iframe-input" 
+                placeholder="Type something..."
+            >
+            <button id="iframeButton" data-testid="iframe-button">
+                Click Me
+            </button>
+        </div>
+
+        <div>
+            <select id="iframeSelect" data-testid="iframe-select">
+                <option value="">Select an option</option>
+                <option value="option1">Option 1</option>
+                <option value="option2">Option 2</option>
+                <option value="option3">Option 3</option>
+            </select>
+        </div>
+
+        <div>
+            <label>
+                <input type="checkbox" id="iframeCheckbox" data-testid="iframe-checkbox">
+                Check this box
+            </label>
+        </div>
+
+        <div id="messageDisplay" data-testid="message-display">
+            Waiting for messages...
+        </div>
+
+        <div id="clickResult" data-testid="click-result" style="margin-top: 10px;"></div>
+    </div>
+
+    <script>
+        document.getElementById('iframeButton').addEventListener('click', function() {
+            const input = document.getElementById('iframeInput').value;
+            const select = document.getElementById('iframeSelect').value;
+            const checkbox = document.getElementById('iframeCheckbox').checked;
+            
+            const result = document.getElementById('clickResult');
+            result.innerHTML = `
+                <strong>Button clicked!</strong><br>
+                Input: ${input || 'empty'}<br>
+                Selected: ${select || 'none'}<br>
+                Checkbox: ${checkbox ? 'checked' : 'unchecked'}
+            `;
+        });
+
+        // Listen for messages from parent window
+        window.addEventListener('message', function(event) {
+            const display = document.getElementById('messageDisplay');
+            display.innerHTML = `<strong>Received message:</strong> ${event.data}`;
+            
+            // Send response back to parent
+            event.source.postMessage('Message received in iframe!', event.origin);
+        });
+    </script>
+</body>
+</html>

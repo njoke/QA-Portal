@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: user }) %>
+
+    <div class="hero">
+        <h1 data-testid="hero-title">QA Automation Demo Site</h1>
+        <p data-testid="hero-subtitle">A comprehensive testing playground for Playwright and Cypress</p>
+    </div>
+
+    <div class="container">
+        <section class="features">
+            <h2>Testing Scenarios Available</h2>
+            <div class="feature-grid">
+                <div class="feature-card" data-testid="feature-forms">
+                    <h3>📝 Forms</h3>
+                    <p>Test various form inputs, validations, and submissions</p>
+                    <a href="/forms" class="btn">Explore Forms</a>
+                </div>
+
+                <div class="feature-card" data-testid="feature-ajax">
+                    <h3>⚡ AJAX Operations</h3>
+                    <p>Async operations, loading states, and dynamic content</p>
+                    <a href="/ajax" class="btn">Try AJAX</a>
+                </div>
+
+                <div class="feature-card" data-testid="feature-tables">
+                    <h3>📊 Data Tables</h3>
+                    <p>Sortable, filterable tables with dynamic data</p>
+                    <a href="/tables" class="btn">View Tables</a>
+                </div>
+
+                <div class="feature-card" data-testid="feature-iframes">
+                    <h3>🖼️ Iframes</h3>
+                    <p>Nested iframes and cross-frame interactions</p>
+                    <a href="/iframes" class="btn">Test Iframes</a>
+                </div>
+
+                <div class="feature-card" data-testid="feature-alerts">
+                    <h3>🔔 Alerts & Dialogs</h3>
+                    <p>JavaScript alerts, confirms, and prompts</p>
+                    <a href="/alerts" class="btn">Try Alerts</a>
+                </div>
+
+                <div class="feature-card" data-testid="feature-dragdrop">
+                    <h3>🖱️ Drag & Drop</h3>
+                    <p>Interactive drag and drop elements</p>
+                    <a href="/drag-drop" class="btn">Drag & Drop</a>
+                </div>
+
+                <div class="feature-card" data-testid="feature-windows">
+                    <h3>🪟 Multiple Windows</h3>
+                    <p>New tabs, popups, and window handling</p>
+                    <a href="/windows" class="btn">Open Windows</a>
+                </div>
+
+                <div class="feature-card" data-testid="feature-challenges">
+                    <h3>🎯 Advanced Challenges</h3>
+                    <p>Dynamic IDs, hidden elements, and complex scenarios</p>
+                    <a href="/challenges" class="btn">Take Challenge</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <h2>About This Demo Site</h2>
+            <p>This site is specifically designed for QA automation practice and training. It includes common testing challenges and scenarios you'll encounter in real-world applications.</p>
+            
+            <div class="credentials-box" data-testid="credentials-info">
+                <h3>Test Credentials</h3>
+                <ul>
+                    <li><strong>Username:</strong> testuser | <strong>Password:</strong> password123</li>
+                    <li><strong>Username:</strong> admin | <strong>Password:</strong> admin123</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="dynamic-title">Dynamic Content</h1>
+        <p>Content that changes dynamically on the page</p>
+
+        <div class="dynamic-section">
+            <h2>Random Text Generator</h2>
+            <button id="generateTextBtn" class="btn btn-primary" data-testid="generate-text-btn">
+                Generate Random Text
+            </button>
+            <div id="randomText" data-testid="random-text" class="content-box"></div>
+        </div>
+
+        <div class="dynamic-section">
+            <h2>Element Visibility Toggle</h2>
+            <button id="toggleVisibility" class="btn btn-primary" data-testid="toggle-btn">
+                Toggle Element
+            </button>
+            <div id="toggleElement" data-testid="toggle-element" class="content-box">
+                This element can be shown or hidden
+            </div>
+        </div>
+
+        <div class="dynamic-section">
+            <h2>Content Replacement</h2>
+            <button id="replaceContent" class="btn btn-primary" data-testid="replace-btn">
+                Replace Content
+            </button>
+            <div id="replaceableContent" data-testid="replaceable-content" class="content-box">
+                Original Content
+            </div>
+        </div>
+
+        <div class="dynamic-section">
+            <h2>Add/Remove Elements</h2>
+            <button id="addElement" class="btn btn-primary" data-testid="add-element-btn">
+                Add Element
+            </button>
+            <button id="removeElement" class="btn btn-danger" data-testid="remove-element-btn">
+                Remove Last Element
+            </button>
+            <div id="elementsContainer" data-testid="elements-container"></div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/dynamic-content.js"></script>
+</body>
+</html>

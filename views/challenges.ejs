@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="challenges-title">Advanced Testing Challenges</h1>
+        <p>Complex scenarios designed to test automation framework capabilities</p>
+
+        <div class="challenge-section">
+            <h2>Challenge 1: Dynamic IDs</h2>
+            <p>Elements with IDs that change on each page load or interaction</p>
+            <button id="generateDynamicBtn" class="btn btn-primary" data-testid="generate-dynamic-btn">
+                Generate Dynamic Element
+            </button>
+            <div id="dynamicContainer" data-testid="dynamic-container"></div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 2: Hidden Elements</h2>
+            <p>Elements that are hidden and need to be revealed</p>
+            <button id="showHiddenBtn" class="btn btn-primary" data-testid="show-hidden-btn">
+                Show Hidden Element
+            </button>
+            <div id="hiddenElement" data-testid="hidden-element" style="display: none;">
+                <p>This element was hidden! 🎉</p>
+                <input type="text" data-testid="hidden-input" placeholder="Now you see me!">
+            </div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 3: Slow Loading Element</h2>
+            <p>Element appears after a delay (5 seconds)</p>
+            <button id="loadSlowBtn" class="btn btn-primary" data-testid="load-slow-btn">
+                Load Slow Element
+            </button>
+            <div id="slowContainer" data-testid="slow-container">
+                <div id="loadingSpinner" style="display: none;">⏳ Loading...</div>
+            </div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 4: Disappearing Element</h2>
+            <p>Element that appears briefly then disappears</p>
+            <button id="flashBtn" class="btn btn-primary" data-testid="flash-btn">
+                Show Flash Message
+            </button>
+            <div id="flashMessage" data-testid="flash-message" style="display: none;">
+                ⚡ Quick! Catch me if you can!
+            </div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 5: Shadow DOM</h2>
+            <p>Elements inside Shadow DOM</p>
+            <div id="shadowHost" data-testid="shadow-host"></div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 6: Overlapping Elements</h2>
+            <p>Elements that overlap and may block clicks</p>
+            <div class="overlap-container" data-testid="overlap-container">
+                <button class="overlap-btn" id="backBtn" data-testid="back-button">
+                    Background Button
+                </button>
+                <div id="overlay" class="overlay" data-testid="overlay">
+                    <p>I'm covering the button!</p>
+                    <button id="removeOverlayBtn" class="btn btn-small" data-testid="remove-overlay-btn">
+                        Remove Overlay
+                    </button>
+                </div>
+            </div>
+            <div id="overlapResult" data-testid="overlap-result"></div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 7: Stale Elements</h2>
+            <p>Elements that get removed and re-added to the DOM</p>
+            <button id="recreateBtn" class="btn btn-primary" data-testid="recreate-btn">
+                Recreate Element
+            </button>
+            <div id="staleContainer" data-testid="stale-container">
+                <div id="staleElement" data-testid="stale-element">
+                    <input type="text" data-testid="stale-input" placeholder="I might become stale...">
+                    <button data-testid="stale-button">Click Me</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 8: Infinite Scroll</h2>
+            <p>Content that loads as you scroll</p>
+            <div class="scroll-container" id="scrollContainer" data-testid="scroll-container">
+                <div class="scroll-content" id="scrollContent" data-testid="scroll-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div id="scrollLoader" class="scroll-loader" data-testid="scroll-loader" style="display: none;">
+                    Loading more items...
+                </div>
+            </div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 9: Right-Click Context Menu</h2>
+            <p>Custom context menu on right-click</p>
+            <div class="context-area" id="contextArea" data-testid="context-area">
+                Right-click anywhere in this box
+            </div>
+            <div id="contextMenu" class="context-menu" data-testid="context-menu" style="display: none;">
+                <div class="context-item" data-testid="context-copy">Copy</div>
+                <div class="context-item" data-testid="context-paste">Paste</div>
+                <div class="context-item" data-testid="context-delete">Delete</div>
+            </div>
+            <div id="contextResult" data-testid="context-result"></div>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 10: File Download</h2>
+            <p>Trigger a file download</p>
+            <button id="downloadBtn" class="btn btn-primary" data-testid="download-btn">
+                Download Sample File
+            </button>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 11: Canvas Element</h2>
+            <p>Interactive canvas element</p>
+            <canvas id="drawCanvas" data-testid="draw-canvas" width="400" height="200"></canvas>
+            <br>
+            <button id="clearCanvas" class="btn btn-secondary" data-testid="clear-canvas-btn">
+                Clear Canvas
+            </button>
+        </div>
+
+        <div class="challenge-section">
+            <h2>Challenge 12: Chained Promises</h2>
+            <p>Multiple async operations in sequence</p>
+            <button id="chainedBtn" class="btn btn-primary" data-testid="chained-btn">
+                Start Chained Operations
+            </button>
+            <div class="progress-container" data-testid="progress-container">
+                <div id="step1" data-testid="step-1" class="progress-step">Step 1: Waiting</div>
+                <div id="step2" data-testid="step-2" class="progress-step">Step 2: Waiting</div>
+                <div id="step3" data-testid="step-3" class="progress-step">Step 3: Waiting</div>
+                <div id="finalResult" data-testid="final-result" class="progress-step">Final: Waiting</div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/challenges.js"></script>
+</body>
+</html>

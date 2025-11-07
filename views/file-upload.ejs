@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="upload-title">File Upload Testing</h1>
+        <p>Test file upload functionality</p>
+
+        <div class="upload-section">
+            <h2>Single File Upload</h2>
+            <form id="singleUploadForm" data-testid="single-upload-form" enctype="multipart/form-data">
+                <div class="file-input-container">
+                    <input 
+                        type="file" 
+                        id="singleFile" 
+                        name="file"
+                        data-testid="single-file-input"
+                    >
+                    <label for="singleFile" class="file-label" data-testid="file-label">
+                        Choose a file
+                    </label>
+                </div>
+                <div id="singleFileName" data-testid="single-file-name" class="file-name"></div>
+                <button type="submit" class="btn btn-primary" data-testid="single-upload-btn">
+                    Upload File
+                </button>
+            </form>
+            <div id="singleUploadResult" data-testid="single-upload-result"></div>
+        </div>
+
+        <div class="upload-section">
+            <h2>Multiple Files Upload</h2>
+            <form id="multipleUploadForm" data-testid="multiple-upload-form" enctype="multipart/form-data">
+                <div class="file-input-container">
+                    <input 
+                        type="file" 
+                        id="multipleFiles" 
+                        name="files"
+                        data-testid="multiple-files-input"
+                        multiple
+                    >
+                    <label for="multipleFiles" class="file-label" data-testid="multiple-file-label">
+                        Choose multiple files
+                    </label>
+                </div>
+                <div id="multipleFileNames" data-testid="multiple-file-names" class="file-names"></div>
+                <button type="submit" class="btn btn-primary" data-testid="multiple-upload-btn">
+                    Upload Files
+                </button>
+            </form>
+            <div id="multipleUploadResult" data-testid="multiple-upload-result"></div>
+        </div>
+
+        <div class="upload-section">
+            <h2>Drag and Drop Upload</h2>
+            <div 
+                id="dropZone" 
+                class="drop-zone" 
+                data-testid="drop-zone"
+            >
+                <p data-testid="drop-text">Drag and drop files here or click to select</p>
+                <input 
+                    type="file" 
+                    id="dropInput" 
+                    data-testid="drop-input"
+                    style="display: none;"
+                    multiple
+                >
+            </div>
+            <div id="droppedFiles" data-testid="dropped-files" class="dropped-files"></div>
+        </div>
+
+        <div class="upload-section">
+            <h2>File Type Restrictions</h2>
+            <p>Only images allowed (.jpg, .png, .gif)</p>
+            <input 
+                type="file" 
+                id="imageOnly" 
+                data-testid="image-only-input"
+                accept="image/*"
+            >
+            <div id="imagePreview" data-testid="image-preview"></div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/file-upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : 'QA Automation Demo Site' %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">QA Demo Site</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" data-testid="nav-home">Home</a></li>
+                <li><a href="/forms" data-testid="nav-forms">Forms</a></li>
+                <li><a href="/ajax" data-testid="nav-ajax">AJAX</a></li>
+                <li><a href="/tables" data-testid="nav-tables">Tables</a></li>
+                <li><a href="/iframes" data-testid="nav-iframes">Iframes</a></li>
+                <li><a href="/alerts" data-testid="nav-alerts">Alerts</a></li>
+                <li><a href="/drag-drop" data-testid="nav-dragdrop">Drag & Drop</a></li>
+                <li><a href="/windows" data-testid="nav-windows">Windows</a></li>
+                <li><a href="/challenges" data-testid="nav-challenges">Challenges</a></li>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <li><a href="/dashboard" data-testid="nav-dashboard">Dashboard</a></li>
+                    <li><a href="/logout" data-testid="nav-logout">Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login" data-testid="nav-login">Login</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <%- body %>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 QA Automation Demo Site | Built for Testing Excellence</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

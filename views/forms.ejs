@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="forms-title">Form Testing Page</h1>
+        <p>Test various form inputs, validations, and submissions</p>
+
+        <div class="form-container">
+            <h2>Registration Form</h2>
+            <form id="registrationForm" data-testid="registration-form">
+                <div class="form-group">
+                    <label for="firstName">First Name: *</label>
+                    <input type="text" id="firstName" name="firstName" data-testid="first-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name: *</label>
+                    <input type="text" id="lastName" name="lastName" data-testid="last-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email: *</label>
+                    <input type="email" id="email" name="email" data-testid="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" data-testid="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890">
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" data-testid="age" min="18" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" name="gender" data-testid="gender">
+                        <option value="">Select...</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country:</label>
+                    <select id="country" name="country" data-testid="country">
+                        <option value="">Select Country...</option>
+                        <option value="us">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="ca">Canada</option>
+                        <option value="au">Australia</option>
+                        <option value="de">Germany</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateOfBirth">Date of Birth:</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" data-testid="date-of-birth">
+                </div>
+
+                <div class="form-group">
+                    <label>Skills:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="skills" value="javascript" data-testid="skill-js"> JavaScript</label>
+                        <label><input type="checkbox" name="skills" value="python" data-testid="skill-python"> Python</label>
+                        <label><input type="checkbox" name="skills" value="java" data-testid="skill-java"> Java</label>
+                        <label><input type="checkbox" name="skills" value="automation" data-testid="skill-automation"> Test Automation</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Experience Level:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="experience" value="beginner" data-testid="exp-beginner"> Beginner</label>
+                        <label><input type="radio" name="experience" value="intermediate" data-testid="exp-intermediate"> Intermediate</label>
+                        <label><input type="radio" name="experience" value="advanced" data-testid="exp-advanced"> Advanced</label>
+                        <label><input type="radio" name="experience" value="expert" data-testid="exp-expert"> Expert</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Comments:</label>
+                    <textarea id="comments" name="comments" rows="4" data-testid="comments" placeholder="Enter your comments here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Website URL:</label>
+                    <input type="url" id="website" name="website" data-testid="website" placeholder="https://example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="color">Favorite Color:</label>
+                    <input type="color" id="color" name="color" data-testid="color" value="#3498db">
+                </div>
+
+                <div class="form-group">
+                    <label for="range">Priority Level:</label>
+                    <input type="range" id="range" name="priority" data-testid="range" min="1" max="10" value="5">
+                    <span id="rangeValue">5</span>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="terms" name="terms" data-testid="terms" required>
+                        I agree to the terms and conditions *
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="newsletter" name="newsletter" data-testid="newsletter">
+                        Subscribe to newsletter
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" data-testid="submit-button">Submit Form</button>
+                <button type="reset" class="btn btn-secondary" data-testid="reset-button">Reset</button>
+            </form>
+
+            <div id="formResult" class="form-result" data-testid="form-result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/forms.js"></script>
+</body>
+</html>

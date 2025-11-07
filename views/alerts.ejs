@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="alerts-title">JavaScript Alerts and Dialogs</h1>
+        <p>Test different types of browser dialogs: alerts, confirms, and prompts</p>
+
+        <div class="alert-section">
+            <h2>Simple Alert</h2>
+            <p>Test basic JavaScript alert dialog</p>
+            <button id="alertButton" class="btn btn-primary" data-testid="alert-button">
+                Trigger Alert
+            </button>
+            <div id="alertResult" data-testid="alert-result" class="result-box"></div>
+        </div>
+
+        <div class="alert-section">
+            <h2>Confirm Dialog</h2>
+            <p>Test confirm dialog with OK/Cancel options</p>
+            <button id="confirmButton" class="btn btn-primary" data-testid="confirm-button">
+                Trigger Confirm
+            </button>
+            <div id="confirmResult" data-testid="confirm-result" class="result-box"></div>
+        </div>
+
+        <div class="alert-section">
+            <h2>Prompt Dialog</h2>
+            <p>Test prompt dialog with text input</p>
+            <button id="promptButton" class="btn btn-primary" data-testid="prompt-button">
+                Trigger Prompt
+            </button>
+            <div id="promptResult" data-testid="prompt-result" class="result-box"></div>
+        </div>
+
+        <div class="alert-section">
+            <h2>Delayed Alert</h2>
+            <p>Alert appears after a 3-second delay</p>
+            <button id="delayedAlertButton" class="btn btn-primary" data-testid="delayed-alert-button">
+                Trigger Delayed Alert
+            </button>
+            <div id="delayedAlertResult" data-testid="delayed-alert-result" class="result-box"></div>
+        </div>
+
+        <div class="alert-section">
+            <h2>Multiple Alerts Sequence</h2>
+            <p>Triggers multiple alerts one after another</p>
+            <button id="multipleAlertsButton" class="btn btn-primary" data-testid="multiple-alerts-button">
+                Trigger Multiple Alerts
+            </button>
+            <div id="multipleAlertsResult" data-testid="multiple-alerts-result" class="result-box"></div>
+        </div>
+
+        <div class="alert-section">
+            <h2>Custom Modal Dialog</h2>
+            <p>HTML-based modal (not a JavaScript alert)</p>
+            <button id="modalButton" class="btn btn-primary" data-testid="modal-button">
+                Open Modal
+            </button>
+        </div>
+
+        <!-- Custom Modal -->
+        <div id="customModal" class="modal" data-testid="custom-modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" data-testid="modal-close">&times;</span>
+                <h2 data-testid="modal-title">Custom Modal Dialog</h2>
+                <p data-testid="modal-text">This is a custom HTML modal, not a JavaScript alert.</p>
+                <input 
+                    type="text" 
+                    id="modalInput" 
+                    data-testid="modal-input" 
+                    placeholder="Enter something..."
+                >
+                <button class="btn btn-primary" data-testid="modal-submit">
+                    Submit
+                </button>
+                <button class="btn btn-secondary" data-testid="modal-cancel">
+                    Cancel
+                </button>
+                <div id="modalResult" data-testid="modal-result"></div>
+            </div>
+        </div>
+
+        <div class="alert-section">
+            <h2>Alert on Page Load</h2>
+            <p>Trigger an alert when loading a new page</p>
+            <a href="/alerts?showalert=true" class="btn btn-primary" data-testid="alert-link">
+                Load Page with Alert
+            </a>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/alerts.js"></script>
+    <script>
+        // Check if alert should be shown on page load
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('showalert') === 'true') {
+            alert('This alert was triggered on page load!');
+        }
+    </script>
+</body>
+</html>

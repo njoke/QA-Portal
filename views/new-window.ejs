@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Window</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container" style="color: white; text-align: center; padding: 50px 20px;">
+        <h1 data-testid="new-window-title">New Window Opened!</h1>
+        <p data-testid="new-window-text">This content is in a separate window/tab.</p>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h2>Window Properties</h2>
+            <p><strong>Window ID:</strong> <span id="windowId" data-testid="window-id"></span></p>
+            <p><strong>Opened At:</strong> <span id="openedAt" data-testid="opened-at"></span></p>
+        </div>
+
+        <div style="margin: 20px 0;">
+            <input 
+                type="text" 
+                id="newWindowInput" 
+                data-testid="new-window-input" 
+                placeholder="Type something..."
+                style="padding: 10px; margin: 10px; width: 250px; border-radius: 4px; border: none;"
+            >
+        </div>
+
+        <div>
+            <button 
+                onclick="sendMessageToParent()" 
+                class="btn btn-primary" 
+                data-testid="send-to-parent-button"
+                style="background: white; color: #667eea; margin: 5px;"
+            >
+                Send to Parent
+            </button>
+            <button 
+                onclick="window.close()" 
+                class="btn btn-danger" 
+                data-testid="close-window-button"
+                style="background: #ff6b6b; color: white; margin: 5px;"
+            >
+                Close Window
+            </button>
+        </div>
+
+        <div id="messageReceived" data-testid="message-received" style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 4px; min-height: 30px;">
+            Waiting for messages from parent...
+        </div>
+    </div>
+
+    <script>
+        // Generate unique window ID
+        const windowId = 'window-' + Math.random().toString(36).substr(2, 9);
+        document.getElementById('windowId').textContent = windowId;
+        document.getElementById('openedAt').textContent = new Date().toLocaleTimeString();
+
+        // Listen for messages from parent
+        window.addEventListener('message', function(event) {
+            document.getElementById('messageReceived').innerHTML = 
+                `<strong>Message from parent:</strong> ${event.data}`;
+        });
+
+        function sendMessageToParent() {
+            const message = document.getElementById('newWindowInput').value || 'Hello from child window!';
+            if (window.opener && !window.opener.closed) {
+                window.opener.postMessage(message, '*');
+                alert('Message sent to parent window!');
+            } else {
+                alert('Parent window not available');
+            }
+        }
+
+        // Check for message in URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const messageParam = urlParams.get('message');
+        if (messageParam) {
+            document.getElementById('messageReceived').innerHTML = 
+                `<strong>Message from opener:</strong> ${messageParam}`;
+        }
+    </script>
+</body>
+</html>

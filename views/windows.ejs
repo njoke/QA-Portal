@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Windows - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="windows-title">Multiple Windows and Tabs</h1>
+        <p>Test window/tab handling and switching between windows</p>
+
+        <div class="windows-section">
+            <h2>Open New Tab</h2>
+            <p>Opens a new tab with content</p>
+            <button id="newTabButton" class="btn btn-primary" data-testid="new-tab-button">
+                Open New Tab
+            </button>
+            <div id="newTabResult" data-testid="new-tab-result" class="result-box"></div>
+        </div>
+
+        <div class="windows-section">
+            <h2>Open New Window</h2>
+            <p>Opens a new popup window</p>
+            <button id="newWindowButton" class="btn btn-primary" data-testid="new-window-button">
+                Open New Window
+            </button>
+            <div id="newWindowResult" data-testid="new-window-result" class="result-box"></div>
+        </div>
+
+        <div class="windows-section">
+            <h2>Open Multiple Windows</h2>
+            <p>Opens multiple windows simultaneously</p>
+            <button id="multipleWindowsButton" class="btn btn-primary" data-testid="multiple-windows-button">
+                Open 3 Windows
+            </button>
+            <div id="multipleWindowsResult" data-testid="multiple-windows-result" class="result-box"></div>
+        </div>
+
+        <div class="windows-section">
+            <h2>Custom Sized Window</h2>
+            <p>Open a window with specific dimensions</p>
+            <div class="form-inline">
+                <input 
+                    type="number" 
+                    id="windowWidth" 
+                    data-testid="window-width" 
+                    placeholder="Width"
+                    value="600"
+                >
+                <input 
+                    type="number" 
+                    id="windowHeight" 
+                    data-testid="window-height" 
+                    placeholder="Height"
+                    value="400"
+                >
+                <button id="customWindowButton" class="btn btn-primary" data-testid="custom-window-button">
+                    Open Custom Window
+                </button>
+            </div>
+        </div>
+
+        <div class="windows-section">
+            <h2>Window with Message</h2>
+            <p>Open a window and send a message to it</p>
+            <input 
+                type="text" 
+                id="messageInput" 
+                data-testid="message-input" 
+                placeholder="Enter message..."
+            >
+            <button id="messageWindowButton" class="btn btn-primary" data-testid="message-window-button">
+                Open & Send Message
+            </button>
+            <div id="messageWindowResult" data-testid="message-window-result" class="result-box"></div>
+        </div>
+
+        <div class="windows-section">
+            <h2>External Link</h2>
+            <p>Open an external site in a new tab</p>
+            <a 
+                href="https://www.example.com" 
+                target="_blank" 
+                class="btn btn-primary" 
+                data-testid="external-link"
+                rel="noopener noreferrer"
+            >
+                Open Example.com
+            </a>
+        </div>
+
+        <div class="windows-section">
+            <h2>Window Information</h2>
+            <div class="info-box" data-testid="window-info">
+                <p><strong>Current Window Name:</strong> <span id="windowName" data-testid="window-name"></span></p>
+                <p><strong>Screen Width:</strong> <span id="screenWidth" data-testid="screen-width"></span></p>
+                <p><strong>Screen Height:</strong> <span id="screenHeight" data-testid="screen-height"></span></p>
+                <p><strong>Window Inner Width:</strong> <span id="innerWidth" data-testid="inner-width"></span></p>
+                <p><strong>Window Inner Height:</strong> <span id="innerHeight" data-testid="inner-height"></span></p>
+            </div>
+            <button id="refreshInfoButton" class="btn btn-secondary" data-testid="refresh-info-button">
+                Refresh Info
+            </button>
+        </div>
+
+        <div class="windows-section">
+            <h2>Close All Child Windows</h2>
+            <p>Close all windows opened from this page</p>
+            <button id="closeAllButton" class="btn btn-danger" data-testid="close-all-button">
+                Close All Child Windows
+            </button>
+            <div id="closeAllResult" data-testid="close-all-result" class="result-box"></div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/windows.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tables - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="tables-title">Data Tables</h1>
+        <p>Test table sorting, filtering, and data manipulation</p>
+
+        <div class="table-controls">
+            <input 
+                type="text" 
+                id="searchInput" 
+                data-testid="search-input" 
+                placeholder="Search products..."
+                class="search-input"
+            >
+            <select id="categoryFilter" data-testid="category-filter" class="filter-select">
+                <option value="">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Furniture">Furniture</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table" data-testid="products-table">
+                <thead>
+                    <tr>
+                        <th data-testid="header-id" class="sortable" data-column="id">
+                            ID <span class="sort-indicator"></span>
+                        </th>
+                        <th data-testid="header-name" class="sortable" data-column="name">
+                            Name <span class="sort-indicator"></span>
+                        </th>
+                        <th data-testid="header-price" class="sortable" data-column="price">
+                            Price <span class="sort-indicator"></span>
+                        </th>
+                        <th data-testid="header-stock" class="sortable" data-column="stock">
+                            Stock <span class="sort-indicator"></span>
+                        </th>
+                        <th data-testid="header-category" class="sortable" data-column="category">
+                            Category <span class="sort-indicator"></span>
+                        </th>
+                        <th data-testid="header-actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody" data-testid="table-body">
+                    <% products.forEach(function(product) { %>
+                        <tr data-testid="row-<%= product.id %>">
+                            <td data-testid="cell-id-<%= product.id %>"><%= product.id %></td>
+                            <td data-testid="cell-name-<%= product.id %>"><%= product.name %></td>
+                            <td data-testid="cell-price-<%= product.id %>">$<%= product.price.toFixed(2) %></td>
+                            <td data-testid="cell-stock-<%= product.id %>"><%= product.stock %></td>
+                            <td data-testid="cell-category-<%= product.id %>"><%= product.category %></td>
+                            <td>
+                                <button 
+                                    class="btn btn-small btn-info" 
+                                    data-testid="view-btn-<%= product.id %>"
+                                    onclick="viewProduct(<%= product.id %>)"
+                                >
+                                    View
+                                </button>
+                                <button 
+                                    class="btn btn-small btn-secondary" 
+                                    data-testid="edit-btn-<%= product.id %>"
+                                    onclick="editProduct(<%= product.id %>)"
+                                >
+                                    Edit
+                                </button>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-info" data-testid="table-info">
+            Showing <span id="rowCount" data-testid="row-count"><%= products.length %></span> products
+        </div>
+
+        <div class="dynamic-table-section">
+            <h2>Dynamic Table</h2>
+            <p>This table updates dynamically based on user actions</p>
+            <button id="addRowBtn" class="btn btn-primary" data-testid="add-row-btn">
+                Add Row
+            </button>
+            <button id="deleteLastRowBtn" class="btn btn-danger" data-testid="delete-row-btn">
+                Delete Last Row
+            </button>
+            
+            <table class="data-table" data-testid="dynamic-table">
+                <thead>
+                    <tr>
+                        <th>Row #</th>
+                        <th>Dynamic ID</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="dynamicTableBody" data-testid="dynamic-table-body">
+                    <tr data-testid="dynamic-row-1">
+                        <td>1</td>
+                        <td data-testid="dynamic-id-1">ID-001</td>
+                        <td data-testid="status-1">Active</td>
+                        <td>
+                            <button class="btn btn-small btn-danger" data-testid="remove-1" onclick="removeRow(1)">
+                                Remove
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script>
+        const initialProducts = <%- JSON.stringify(products) %>;
+    </script>
+    <script src="/js/main.js"></script>
+    <script src="/js/tables.js"></script>
+</body>
+</html>

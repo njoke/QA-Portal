@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX - QA Automation Demo Site</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { user: null }) %>
+
+    <div class="container">
+        <h1 data-testid="ajax-title">AJAX and Async Operations</h1>
+        <p>Test asynchronous operations, loading states, and dynamic content</p>
+
+        <div class="ajax-section">
+            <h2>Load Products</h2>
+            <button id="loadProductsBtn" class="btn btn-primary" data-testid="load-products-btn">
+                Load Products
+            </button>
+            <div id="loadingIndicator" class="loading" data-testid="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading products...</p>
+            </div>
+            <div id="productsContainer" data-testid="products-container"></div>
+        </div>
+
+        <div class="ajax-section">
+            <h2>Get Product by ID</h2>
+            <div class="form-inline">
+                <input 
+                    type="number" 
+                    id="productId" 
+                    data-testid="product-id-input" 
+                    placeholder="Enter Product ID (1-5)"
+                    min="1"
+                    max="5"
+                >
+                <button id="getProductBtn" class="btn btn-primary" data-testid="get-product-btn">
+                    Get Product
+                </button>
+            </div>
+            <div id="singleProductContainer" data-testid="single-product-container"></div>
+        </div>
+
+        <div class="ajax-section">
+            <h2>Add New Product</h2>
+            <form id="addProductForm" data-testid="add-product-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="productName" 
+                        name="name" 
+                        data-testid="product-name-input" 
+                        placeholder="Product Name"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <input 
+                        type="number" 
+                        id="productPrice" 
+                        name="price" 
+                        data-testid="product-price-input" 
+                        placeholder="Price"
+                        step="0.01"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <input 
+                        type="number" 
+                        id="productStock" 
+                        name="stock" 
+                        data-testid="product-stock-input" 
+                        placeholder="Stock"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <select id="productCategory" name="category" data-testid="product-category-select" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Books">Books</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" data-testid="add-product-btn">
+                    Add Product
+                </button>
+            </form>
+            <div id="addProductResult" data-testid="add-product-result"></div>
+        </div>
+
+        <div class="ajax-section">
+            <h2>Dynamic Content Loading</h2>
+            <button id="loadDelayedContent" class="btn btn-primary" data-testid="load-delayed-btn">
+                Load Content (2s delay)
+            </button>
+            <div id="delayedContent" data-testid="delayed-content"></div>
+        </div>
+
+        <div class="ajax-section">
+            <h2>Auto-Updating Counter</h2>
+            <button id="startCounter" class="btn btn-primary" data-testid="start-counter-btn">
+                Start Counter
+            </button>
+            <button id="stopCounter" class="btn btn-secondary" data-testid="stop-counter-btn" disabled>
+                Stop Counter
+            </button>
+            <div class="counter-display" data-testid="counter-display">
+                Counter: <span id="counterValue" data-testid="counter-value">0</span>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/main.js"></script>
+    <script src="/js/ajax.js"></script>
+</body>
+</html>
